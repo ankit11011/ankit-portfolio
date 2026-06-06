@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankit Yadav — Associate Director Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=bw-gradual@400,700,900,500,600,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --blue: #1A73E8;
+    --blue-light: #E8F0FE;
+    --gray: #4A4A4A;
+    --light: #F5F7FA;
+    --white: #ffffff;
+    --accent: #FF6B35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,115,232,0.1);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 30px rgba(13,27,42,0.08); }
+  .nav-logo {
+    font-family: 'BW Gradual', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    color: var(--navy); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--gray); text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--navy); color: var(--white) !important;
+    padding: 0.55rem 1.4rem; border-radius: 50px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--blue) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 4rem 4rem;
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(26,115,232,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 200px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(26,115,232,0.15); border: 1px solid rgba(26,115,232,0.3);
+    color: #6BA3F5; padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-name {
+    font-family: 'BW Gradual', sans-serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 800; color: var(--white);
+    line-height: 1.05; letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: var(--blue); }
+  .hero-title {
+    font-size: 1.1rem; font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 2rem; letter-spacing: 0.5px;
+  }
+  .hero-title strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+    max-width: 500px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,115,232,0.4); }
+  .btn-outline {
+    background: transparent; color: rgba(255,255,255,0.8);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-weight: 500; font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+  .hero-photo-wrap {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-photo-ring {
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 2px solid rgba(26,115,232,0.3);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: spin-ring 20s linear infinite;
+  }
+  @keyframes spin-ring {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .hero-photo-ring::before {
+    content: '';
+    position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 12px;
+    background: var(--blue); border-radius: 50%;
+  }
+  .hero-photo {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: spin-ring 20s linear infinite reverse;
+    border: 4px solid rgba(26,115,232,0.2);
+  }
+  .hero-stats {
+    position: absolute; bottom: -20px; left: -30px;
+    display: flex; gap: 1rem;
+  }
+  .hero-stat {
+    background: var(--white); border-radius: 16px;
+    padding: 1rem 1.4rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: float 3s ease-in-out infinite;
+  }
+  .hero-stat:nth-child(2) { animation-delay: 1.5s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .hero-stat-val {
+    font-family: 'BW Gradual', sans-serif;
+    font-size: 1.5rem; font-weight: 800; color: var(--blue);
+    line-height: 1;
+  }
+  .hero-stat-label { font-size: 0.7rem; color: var(--gray); margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--blue); }
+  .section-title {
+    font-family: 'BW Gradual', sans-serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -1px; margin-bottom: 1rem;
+    color: var(--navy);
+  }
+  .section-subtitle { font-size: 1rem; color: var(--gray); max-width: 560px; line-height: 1.7; }
+
+  /* METRICS */
+  #metrics { background: var(--light); }
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .metric-card {
+    background: var(--white); border-radius: 20px;
+    padding: 2rem 1.5rem; text-align: center;
+    border: 1px solid rgba(26,115,232,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .metric-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--blue);
+    transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .metric-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,115,232,0.1); }
+  .metric-card:hover::before { transform: scaleX(1); }
+  .metric-num {
+    font-family: 'BW Gradual', sans-serif;
+    font-size: 3rem; font-weight: 800; color: var(--blue);
+    line-height: 1;
+  }
+  .metric-label { font-size: 0.85rem; color: var(--gray); margin-top: 0.5rem; line-height: 1.4; }
+
+  /* ABOUT */
+  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-bg {
+    position: absolute; inset: 20px -20px -20px 20px;
+    background: var(--blue-light); border-radius: 24px; z-index: 0;
+  }
+  .about-img {
+    width: 100%; border-radius: 24px;
+    position: relative; z-index: 1;
+    object-fit: cover; height: 480px;
+  }
+  .about-badge {
+    position: absolute; bottom: 30px; right: -20px; z-index: 2;
+    background: var(--navy); color: var(--white);
+    padding: 1rem 1.5rem; border-radius: 16px;
+    font-family: 'BW Gradual', sans-serif;
+  }
+  .about-badge-num { font-size: 2rem; font-weight: 800; color: var(--blue); }
+  .about-badge-text { font-size: 0.75rem; opacity: 0.7; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+  .tag {
+    background: var(--blue-light); color: var(--blue);
+    padding: 0.35rem 0.9rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--navy); }
+  #experience .section-title { color: var(--white); }
+  #experience .section-label { color: #6BA3F5; }
+  #experience .section-label::before { background: #6BA3F5; }
+  #experience .section-subtitle { color: rgba(255,255,255,0.5); }
+  .timeline { margin-top: 3rem; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: rgba(26,115,232,0.3);
+  }
+  .timeline-item {
+    padding-left: 2.5rem; padding-bottom: 3rem; position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -5px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--blue); border: 2px solid var(--navy);
+    box-shadow: 0 0 0 4px rgba(26,115,232,0.2);
+  }
+  .timeline-period {
+    font-size: 0.78rem; color: var(--blue); font-weight: 500;
+    letter-spacing: 0.5px; margin-bottom: 0.5rem;
+  }
+  .timeline-role {
+    font-family: 'BW Gradual', sans-serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .timeline-company { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+  .timeline-points { list-style: none; }
+  .timeline-points li {
+    color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.7;
+    padding: 0.3rem 0; padding-left: 1.2rem; position: relative;
+  }
+  .timeline-points li::before {
+    content: '▸'; color: var(--blue); position: absolute; left: 0;
+    font-size: 0.75rem; top: 0.35rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--light); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    background: var(--white); border-radius: 20px;
+    padding: 1.75rem; border: 1px solid rgba(26,115,232,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,115,232,0.08); }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--blue-light); display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .skill-name { font-family: 'BW Gradual', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .skill-list { font-size: 0.82rem; color: var(--gray); line-height: 1.8; }
+
+  /* CONTACT */
+  #contact {
+    background: var(--navy); text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  #contact .section-title { color: var(--white); max-width: 600px; }
+  #contact .section-label { justify-content: center; }
+  #contact .section-label { color: #6BA3F5; }
+  #contact .section-label::before { background: #6BA3F5; }
+  .contact-desc { color: rgba(255,255,255,0.5); max-width: 480px; line-height: 1.7; margin: 1rem 0 2.5rem; }
+  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.9rem; padding: 0.7rem 1.4rem;
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 50px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--blue); color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: #060E18; text-align: center;
+    padding: 1.5rem; font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* FADE IN ANIMATION */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── TABLET (≤900px) ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 4rem; text-align: center; }
+    .hero-photo-wrap { margin-top: 2.5rem; }
+    .hero-stats { position: static; margin-top: 1.5rem; justify-content: center; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-btns { justify-content: center; }
+    section { padding: 4rem 1.5rem; }
+    .metrics-grid { grid-template-columns: repeat(2,1fr); }
+    #about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .about-img-bg { inset: 12px -10px -10px 12px; }
+    .about-badge { right: 0; }
+    .skills-grid { grid-template-columns: repeat(2,1fr); }
+    #contact { padding: 4rem 1.5rem; }
+    .contact-links { flex-direction: column; align-items: center; }
+  }
+
+  /* ── MOBILE (≤480px) ── */
+  @media (max-width: 480px) {
+    nav { padding: 0.9rem 1rem; }
+    #hero { padding: 5rem 1rem 3rem; }
+    .hero-tag { font-size: 0.68rem; letter-spacing: 0.5px; }
+    .hero-name { font-size: 2.8rem; letter-spacing: -1px; }
+    .hero-title { font-size: 0.95rem; }
+    .hero-desc { font-size: 0.9rem; }
+    .hero-photo-ring { width: 260px; height: 260px; }
+    .hero-photo { width: 220px; height: 220px; }
+    .hero-stats { flex-direction: row; gap: 0.75rem; }
+    .hero-stat { padding: 0.75rem 1rem; }
+    .hero-stat-val { font-size: 1.2rem; }
+    .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+    .hero-btns { flex-direction: column; gap: 0.75rem; }
+    section { padding: 3rem 1rem; }
+    .section-title { font-size: 1.75rem; letter-spacing: -0.5px; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .metric-card { padding: 1.25rem 1rem; }
+    .metric-num { font-size: 2.2rem; }
+    #about { padding: 3rem 1rem; gap: 2rem; }
+    .about-img { height: 280px; }
+    .about-img-bg { display: none; }
+    .about-badge { right: 0; bottom: 10px; padding: 0.75rem 1rem; }
+    .about-badge-num { font-size: 1.5rem; }
+    .timeline-role { font-size: 1.05rem; }
+    .timeline-points li { font-size: 0.85rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    #contact { padding: 3rem 1rem; }
+    .contact-link { width: 100%; justify-content: center; font-size: 0.82rem; }
+    .contact-links { flex-direction: column; align-items: stretch; }
+    #contact .section-title { font-size: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Ankit<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#metrics">Impact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content fade-in">
+    <div class="hero-tag">Where Marketing Meets Engineering</div>
+    <h1 class="hero-name">Ankit<br><span>Yadav</span></h1>
+    <p class="hero-title"><strong>Associate Director — Marketing</strong> · Bengaluru, India</p>
+    <p class="hero-desc">I build marketing systems that scale — and then I build the technology to run them. 7+ years driving high-performance growth across real estate, proptech & AI.</p>
+    <div class="hero-btns">
+      <a href="mailto:ankit.yadav14398@gmail.com" class="btn-primary">↗ Get In Touch</a>
+      <a href="https://www.linkedin.com/in/ankit-yadav-2a693a189/" target="_blank" class="btn-outline">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-photo-wrap fade-in">
+    <div class="hero-photo-ring" style="animation-delay:0.2s">
+      <img src="photo.png" alt="Ankit Yadav" class="hero-photo">
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">10x+</div>
+        <div class="hero-stat-label">ROAS Delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">70%+</div>
+        <div class="hero-stat-label">Lead Qualification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="section-label">Impact by numbers</div>
+  <h2 class="section-title">Results that speak</h2>
+  <p class="section-subtitle">Every number here represents real campaigns, real budgets, and real outcomes — no estimates.</p>
+  <div class="metrics-grid">
+    <div class="metric-card fade-in">
+      <div class="metric-num">70%+</div>
+      <div class="metric-label">Lead qualification rate across all mandates</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-num">10x+</div>
+      <div class="metric-label">Minimum ROAS delivered across campaigns</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-num">1,800+</div>
+      <div class="metric-label">Qualified leads per month per project</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-num">10+</div>
+      <div class="metric-label">Ad platforms managed simultaneously</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap fade-in">
+    <div class="about-img-bg"></div>
+    <img src="photo.png" alt="Ankit Yadav" class="about-img">
+    <div class="about-badge">
+      <div class="about-badge-num">7+</div>
+      <div class="about-badge-text">Years Experience</div>
+    </div>
+  </div>
+  <div class="fade-in">
+    <div class="section-label">About me</div>
+    <h2 class="section-title">Marketing meets engineering</h2>
+    <p style="color:var(--gray);line-height:1.8;margin-bottom:1.5rem;">Most marketers can run campaigns. Fewer can build the systems behind them. I do both. I've led growth across Bengaluru's most competitive real estate micro-markets, managing multi-crore budgets while simultaneously building the internal platforms that made it all possible — in Go, React.js, Docker, and Kubernetes.</p>
+    <p style="color:var(--gray);line-height:1.8;margin-bottom:1.5rem;">Before AI was mainstream in real estate marketing, I had already deployed automated calling systems, LLM-powered creative workflows, and open-source model integrations across my team's operations.</p>
+    <div class="about-tags">
+      <span class="tag">Performance Marketing</span>
+      <span class="tag">AI & LLMs</span>
+      <span class="tag">MarTech Architecture</span>
+      <span class="tag">NRI Campaigns</span>
+      <span class="tag">Team Leadership</span>
+      <span class="tag">Real Estate</span>
+      <span class="tag">Full-Stack Systems</span>
+    </div>
+    <a href="mailto:ankit.yadav14398@gmail.com" class="btn-primary" style="margin-top:0.5rem;">Let's Talk →</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <p class="section-subtitle">Building brands, teams, and technology — from mandate execution to AI infrastructure.</p>
+  <div class="timeline">
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Aug 2025 – Present</div>
+      <div class="timeline-role">Associate Director — Marketing</div>
+      <div class="timeline-company">Capitalist Yard India Pvt. Ltd. · Bengaluru</div>
+      <ul class="timeline-points">
+        <li>Oversee end-to-end marketing strategy across premium mandates in Koramangala, Thanisandra, IVC Road, Sarjapur, Sahakar Nagar and beyond.</li>
+        <li>Lead cross-functional team of 15 spanning performance marketing, creative design, and martech engineering.</li>
+        <li>Spearhead AI integration: automated calling systems, LLM-powered workflows, budget optimisation tools.</li>
+        <li>Drive senior relationships with developers, channel partners, and NRI investor groups.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Apr 2022 – Aug 2025 · 3 yrs 5 mos</div>
+      <div class="timeline-role">Head of Marketing</div>
+      <div class="timeline-company">Capitalist Yard India Pvt. Ltd. · Bengaluru</div>
+      <ul class="timeline-points">
+        <li>Ran omnichannel campaigns across Meta, Google, LinkedIn, Quora, Taboola, Truecaller, MyGate, NoBrokerHood — sustaining 70%+ lead qualification rates.</li>
+        <li>Pioneered NRI market outreach, opening an entirely new high-value buyer segment.</li>
+        <li>Achieved 10x+ ROAS consistently; scaled company revenue multi-fold over tenure.</li>
+        <li>Built internal marketing platform in Go, React.js, PostgreSQL, Docker, Kubernetes — managing crores in ad spend with full visibility.</li>
+        <li>Deployed OpenAI, Anthropic, Gemini APIs and open-source LLMs (LLaMA, Mistral) in production.</li>
+        <li>Grew team from 5 to 15 members across marketing, design, and engineering.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">2018 – 2021 · 3 yrs</div>
+      <div class="timeline-role">Marketing Manager</div>
+      <div class="timeline-company">PropFloor Realty · Bengaluru</div>
+      <ul class="timeline-points">
+        <li>Led digital marketing and lead generation for a verified new-project portal (zero-brokerage model).</li>
+        <li>Implemented GA4, GTM, Meta Pixel, server-side CAPI integrations.</li>
+        <li>Built SEO strategy that drove consistent quarter-on-quarter organic growth.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Core Skills</h2>
+  <p class="section-subtitle">A rare hybrid of CMO-level strategy and engineering-grade execution — certified and battle-tested.</p>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📣</div>
+      <div class="skill-name">Performance Marketing</div>
+      <div class="skill-list">Meta Ads · Google Ads · LinkedIn Ads · Quora · Taboola · Truecaller · MyGate · NoBrokerHood · Programmatic</div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Analytics & MarTech</div>
+      <div class="skill-list">GA4 · GTM · Meta CAPI · HubSpot CRM · Looker Studio · Attribution Modelling · A/B Testing</div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI & LLMs</div>
+      <div class="skill-list">OpenAI API · Anthropic Claude · Gemini · LLaMA · Mistral · Automated Calling · Prompt Engineering</div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Technology</div>
+      <div class="skill-list">Go (Golang) · React.js · PostgreSQL · Docker · Kubernetes · REST APIs · Scalable Systems</div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">👥</div>
+      <div class="skill-name">Leadership</div>
+      <div class="skill-list">Team Building · Budget Management · Stakeholder Management · Vendor Negotiation · Go-to-Market Strategy</div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🏠</div>
+      <div class="skill-name">Real Estate</div>
+      <div class="skill-list">Mandate Marketing · NRI Campaigns · AOP & Retail Projects · Channel Partner Management · PropTech</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+    <div style="background:var(--white);border:1px solid rgba(26,115,232,0.15);border-radius:12px;padding:1rem 1.5rem;display:flex;align-items:center;gap:0.75rem;">
+      <span style="font-size:1.4rem;">🎓</span>
+      <div>
+        <div style="font-weight:600;font-size:0.9rem;">Google Ads Certified</div>
+        <div style="font-size:0.75rem;color:var(--gray);">Google</div>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid rgba(26,115,232,0.15);border-radius:12px;padding:1rem 1.5rem;display:flex;align-items:center;gap:0.75rem;">
+      <span style="font-size:1.4rem;">🎓</span>
+      <div>
+        <div style="font-weight:600;font-size:0.9rem;">Meta Blueprint Certified</div>
+        <div style="font-size:0.75rem;color:var(--gray);">Meta</div>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid rgba(26,115,232,0.15);border-radius:12px;padding:1rem 1.5rem;display:flex;align-items:center;gap:0.75rem;">
+      <span style="font-size:1.4rem;">🎓</span>
+      <div>
+        <div style="font-weight:600;font-size:0.9rem;">B.Tech — Aerospace Engineering</div>
+        <div style="font-size:0.75rem;color:var(--gray);">RV College of Engineering, 2019</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Contact</div>
+  <h2 class="section-title" style="color:var(--white);">Let's build something<br>remarkable together</h2>
+  <p class="contact-desc">Open to marketing mandates, consulting engagements, and leadership opportunities in real estate, proptech, and AI-driven growth.</p>
+  <div class="contact-links">
+    <a href="mailto:ankit.yadav14398@gmail.com" class="contact-link">✉ ankit.yadav14398@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ankit-yadav-2a693a189/" target="_blank" class="contact-link">↗ LinkedIn</a>
+    <a href="#" class="contact-link">📍 Bengaluru, India</a>
+  </div>
+</section>
+
+<footer>© 2025 Ankit Yadav · Associate Director Marketing · Bengaluru</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
